@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ハンドメイド作家 世界観診断</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blush: #F2D4D7;
+    --blush-dark: #E8B8BE;
+    --sage: #C8D5C0;
+    --stone: #C9BFB0;
+    --mist: #B8C4CC;
+    --cream: #FAF6F1;
+    --warm-white: #FDF9F5;
+    --text-dark: #3A3330;
+    --text-mid: #7A6F6A;
+    --text-light: #A89F99;
+    --gold: #C4A882;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--warm-white);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 80% 20%, rgba(242,212,215,0.35) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 10% 80%, rgba(200,213,192,0.25) 0%, transparent 55%),
+      radial-gradient(ellipse 40% 30% at 50% 50%, rgba(196,168,130,0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  /* ── START SCREEN ── */
+  .screen { display: none; animation: fadeIn 0.6s ease; }
+  .screen.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Header decoration */
+  .deco-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    margin: 0 auto 20px;
+  }
+
+  .tag-label {
+    display: inline-block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--text-light);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .main-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(26px, 7vw, 34px);
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  .main-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .subtitle {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.8;
+    letter-spacing: 0.05em;
+    margin-bottom: 32px;
+  }
+
+  .start-visual {
+    width: 100%;
+    height: 200px;
+    position: relative;
+    margin-bottom: 32px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--blush) 0%, #EDD5C0 40%, var(--sage) 100%);
+  }
+
+  .start-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle 80px at 30% 40%, rgba(255,255,255,0.4) 0%, transparent 60%),
+      radial-gradient(circle 50px at 70% 60%, rgba(255,255,255,0.25) 0%, transparent 50%);
+  }
+
+  .visual-text {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: rgba(58,51,48,0.7);
+    letter-spacing: 0.1em;
+  }
+
+  /* Floating petals */
+  .petal {
+    position: absolute;
+    border-radius: 50% 0 50% 0;
+    opacity: 0.5;
+    animation: float 6s ease-in-out infinite;
+  }
+  .petal:nth-child(1) { width:24px; height:24px; background:rgba(255,255,255,0.6); top:20%; left:60%; animation-delay:0s; }
+  .petal:nth-child(2) { width:16px; height:16px; background:rgba(242,212,215,0.8); top:50%; left:20%; animation-delay:1.5s; }
+  .petal:nth-child(3) { width:20px; height:20px; background:rgba(200,213,192,0.7); top:30%; left:75%; animation-delay:3s; }
+  .petal:nth-child(4) { width:12px; height:12px; background:rgba(196,168,130,0.6); top:65%; left:55%; animation-delay:2s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(15deg); }
+  }
+
+  /* Intro copy */
+  .intro-copy {
+    background: rgba(255,255,255,0.6);
+    border: 1px solid rgba(196,168,130,0.2);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 32px;
+  }
+
+  .intro-copy p {
+    font-size: 13px;
+    line-height: 2;
+    color: var(--text-mid);
+    letter-spacing: 0.03em;
+  }
+
+  .intro-copy p + p { margin-top: 12px; }
+
+  .intro-copy strong {
+    color: var(--text-dark);
+    font-weight: 400;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--text-dark) 0%, #5C4F4A 100%);
+    color: var(--cream);
+    border: none;
+    border-radius: 8px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(58,51,48,0.2);
+  }
+
+  .btn-note {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 10px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── QUESTION SCREEN ── */
+  .progress-wrap {
+    padding: 32px 0 24px;
+  }
+
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+
+  .progress-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--text-light);
+    text-transform: uppercase;
+  }
+
+  .progress-count {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--gold);
+  }
+
+  .progress-count span { font-size: 12px; color: var(--text-light); }
+
+  .progress-bar {
+    height: 2px;
+    background: rgba(196,168,130,0.2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--blush-dark), var(--gold));
+    border-radius: 2px;
+    transition: width 0.5s ease;
+  }
+
+  .question-card {
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(196,168,130,0.15);
+    border-radius: 16px;
+    padding: 28px 24px;
+    margin-bottom: 20px;
+  }
+
+  .question-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .question-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text-dark);
+    font-weight: 400;
+    letter-spacing: 0.03em;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+    padding: 16px 18px;
+    background: rgba(255,255,255,0.8);
+    border: 1.5px solid rgba(196,168,130,0.2);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: left;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+
+  .option-btn:hover {
+    border-color: var(--blush-dark);
+    background: rgba(242,212,215,0.15);
+    transform: translateX(4px);
+  }
+
+  .option-btn.selected {
+    border-color: var(--gold);
+    background: rgba(196,168,130,0.12);
+  }
+
+  .option-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(196,168,130,0.4);
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+
+  .option-btn.selected .option-dot {
+    border-color: var(--gold);
+    background: var(--gold);
+  }
+
+  .option-btn.selected .option-dot::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    background: white;
+    border-radius: 50%;
+  }
+
+  .option-text {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--text-mid);
+    letter-spacing: 0.02em;
+  }
+
+  .option-btn.selected .option-text { color: var(--text-dark); }
+
+  .btn-next {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: var(--text-dark);
+    color: var(--cream);
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.3s;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .btn-next.enabled {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .btn-next.enabled:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(58,51,48,0.18);
+  }
+
+  /* ── LOADING ── */
+  #loading-screen {
+    text-align: center;
+    padding: 80px 0;
+  }
+
+  .loading-visual {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 32px;
+    position: relative;
+  }
+
+  .loading-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+    animation: spin 2s linear infinite;
+  }
+
+  .loading-ring:nth-child(1) {
+    border-top-color: var(--blush-dark);
+    animation-duration: 2s;
+  }
+
+  .loading-ring:nth-child(2) {
+    inset: 10px;
+    border-right-color: var(--gold);
+    animation-duration: 1.5s;
+    animation-direction: reverse;
+  }
+
+  .loading-ring:nth-child(3) {
+    inset: 20px;
+    border-bottom-color: var(--sage);
+    animation-duration: 3s;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .loading-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--text-mid);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── RESULT SCREEN ── */
+  .result-badge {
+    text-align: center;
+    padding: 40px 0 28px;
+  }
+
+  .result-type-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .result-type-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 8vw, 38px);
+    font-weight: 300;
+    line-height: 1.3;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  .result-type-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--text-light);
+    letter-spacing: 0.15em;
+  }
+
+  .result-palette {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin: 24px 0;
+  }
+
+  .palette-chip {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    animation: popIn 0.4s ease backwards;
+  }
+
+  .palette-chip:hover { transform: scale(1.15); }
+
+  @keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  .result-card {
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(196,168,130,0.2);
+    border-radius: 20px;
+    padding: 28px 24px;
+    margin-bottom: 16px;
+  }
+
+  .result-card-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .result-description {
+    font-size: 13.5px;
+    line-height: 2;
+    color: var(--text-mid);
+    letter-spacing: 0.03em;
+  }
+
+  .result-points {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .result-point {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .point-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blush), var(--gold));
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: white;
+    margin-top: 1px;
+  }
+
+  .point-text {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--text-mid);
+    letter-spacing: 0.02em;
+  }
+
+  .share-section {
+    text-align: center;
+    padding: 8px 0 16px;
+  }
+
+  .share-label {
+    font-size: 11px;
+    color: var(--text-light);
+    letter-spacing: 0.15em;
+    margin-bottom: 14px;
+  }
+
+  .share-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .btn-share {
+    flex: 1;
+    max-width: 160px;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: all 0.25s;
+    border: none;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+
+  .btn-share-x {
+    background: #1a1a1a;
+    color: white;
+  }
+
+  .btn-share-copy {
+    background: rgba(196,168,130,0.2);
+    color: var(--text-dark);
+    border: 1px solid rgba(196,168,130,0.4) !important;
+  }
+
+  .btn-share:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+
+  .btn-retry {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: transparent;
+    border: 1px solid rgba(58,51,48,0.2);
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--text-mid);
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    margin-top: 10px;
+    font-family: 'Noto Sans JP', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .btn-retry:hover { border-color: var(--gold); color: var(--text-dark); }
+
+  .cta-card {
+    background: linear-gradient(135deg, rgba(242,212,215,0.4), rgba(196,168,130,0.2));
+    border: 1px solid rgba(196,168,130,0.3);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    margin-top: 16px;
+  }
+
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 300;
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+  }
+
+  .cta-body {
+    font-size: 12px;
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 16px;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-cta {
+    display: inline-block;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, var(--blush-dark), var(--gold));
+    color: white;
+    border: none;
+    border-radius: 24px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    font-family: 'Noto Sans JP', sans-serif;
+    transition: all 0.3s;
+  }
+
+  .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(196,168,130,0.4); }
+
+  /* Divider */
+  .ornament {
+    text-align: center;
+    color: var(--gold);
+    font-size: 16px;
+    letter-spacing: 8px;
+    margin: 24px 0;
+    opacity: 0.6;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--text-dark);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 24px;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    transition: transform 0.3s ease;
+    z-index: 100;
+    white-space: nowrap;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ① START -->
+  <div id="start-screen" class="screen active">
+    <div class="progress-wrap" style="padding-top:40px">
+      <div class="deco-line"></div>
+      <div style="text-align:center">
+        <span class="tag-label">ハンドメイド作家さんへ</span>
+        <h1 class="main-title">あなたの世界観、<br>まだ<em>眠って</em>いませんか？</h1>
+        <p class="subtitle">10の質問で、あなたのブランドタイプを診断します</p>
+      </div>
+    </div>
+
+    <div class="start-visual">
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <span class="visual-text">your brand aesthetic</span>
+    </div>
+
+    <div class="intro-copy">
+      <p>「作品は好きなのに、なぜか売れない」<br>「プロフィールやSNSで何を発信すればいいかわからない」</p>
+      <p>それは、センスの問題ではありません。<br><strong>あなただけの世界観が、まだ言語化されていないだけ。</strong></p>
+    </div>
+
+    <button class="btn-primary" onclick="startQuiz()">診断スタート →</button>
+    <p class="btn-note">所要時間 約3分 ・ 無料</p>
+  </div>
+
+  <!-- ② QUESTIONS -->
+  <div id="question-screen" class="screen">
+    <div class="progress-wrap">
+      <div class="progress-header">
+        <span class="progress-label">Question</span>
+        <span class="progress-count" id="q-count">1 <span>/ 10</span></span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width:10%"></div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="question-num" id="q-num">Q 01</div>
+      <p class="question-text" id="q-text"></p>
+    </div>
+
+    <div class="options-list" id="options-list"></div>
+
+    <div style="margin-top:20px">
+      <button class="btn-next" id="btn-next" onclick="nextQuestion()">次の質問へ</button>
+    </div>
+  </div>
+
+  <!-- ③ LOADING -->
+  <div id="loading-screen" class="screen">
+    <div style="padding-top:80px">
+      <div class="loading-visual">
+        <div class="loading-ring"></div>
+        <div class="loading-ring"></div>
+        <div class="loading-ring"></div>
+      </div>
+      <p class="loading-text">世界観を分析中…</p>
+    </div>
+  </div>
+
+  <!-- ④ RESULT -->
+  <div id="result-screen" class="screen">
+    <div class="result-badge">
+      <span class="result-type-label">Your Brand Type</span>
+      <h2 class="result-type-name" id="res-name"></h2>
+      <p class="result-type-en" id="res-en"></p>
+      <div class="result-palette" id="res-palette"></div>
+    </div>
+
+    <div class="result-card">
+      <span class="result-card-label">Type Description</span>
+      <p class="result-description" id="res-desc"></p>
+    </div>
+
+    <div class="result-card">
+      <span class="result-card-label">あなたの世界観を活かすヒント</span>
+      <div class="result-points" id="res-points"></div>
+    </div>
+
+    <div class="result-card">
+      <span class="result-card-label">SNS発信テーマ案</span>
+      <div class="result-points" id="res-sns"></div>
+    </div>
+
+    <div class="ornament">· · ·</div>
+
+    <div class="share-section">
+      <p class="share-label">結果をシェアする</p>
+      <div class="share-buttons">
+        <button class="btn-share btn-share-x" onclick="shareX()">X でシェア</button>
+        <button class="btn-share btn-share-copy" onclick="copyResult()">テキストをコピー</button>
+      </div>
+    </div>
+
+    <div class="cta-card">
+      <h3 class="cta-title">もっと深く知りたい方へ</h3>
+      <p class="cta-body">診断結果をもとに、カラーパレット・ショップページ改善・SNS戦略まで詳しく解説した<br><strong>世界観設計ガイドPDF</strong>をご用意しています。</p>
+      <button class="btn-cta" onclick="alert('準備中です。もうしばらくお待ちください♡')">詳細PDFを見る →</button>
+    </div>
+
+    <button class="btn-retry" onclick="retry()">もう一度診断する</button>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const questions = [
+  {
+    text: "作品を作るとき、いちばん大切にしていることは？",
+    options: [
+      { text: "素材の質感・触り心地など、繊細なディテール", type: "A" },
+      { text: "見た人が「かわいい！」と思う愛らしさ", type: "B" },
+      { text: "日常に溶け込む、使いやすさと美しさの共存", type: "C" },
+      { text: "ほかにはない、独自のコンセプトやストーリー", type: "D" }
+    ]
+  },
+  {
+    text: "お客様に「この作家さんの作品、好きだな」と思ってもらいたい理由は？",
+    options: [
+      { text: "素材や制作へのこだわりが伝わるから", type: "A" },
+      { text: "見ているだけで気分が上がるから", type: "B" },
+      { text: "生活の中にそっと寄り添ってくれるから", type: "C" },
+      { text: "世界観が唯一無二で、ファンになってしまうから", type: "D" }
+    ]
+  },
+  {
+    text: "自分の作品を表現するなら、どのイメージが近い？",
+    options: [
+      { text: "静寂の中に美しさが宿る、奥行きのある世界", type: "A" },
+      { text: "花や光に包まれた、やわらかくて温かい世界", type: "B" },
+      { text: "シンプルで洗練された、上質な日常の世界", type: "C" },
+      { text: "物語のある、夢の中のような非日常の世界", type: "D" }
+    ]
+  },
+  {
+    text: "自分のショップのプロフィール写真や作品写真、いまどんな雰囲気？",
+    options: [
+      { text: "ナチュラル・白背景・素材感重視", type: "A" },
+      { text: "明るく温かみのある色合い、花や小物使い", type: "B" },
+      { text: "統一感のあるトーン・ミニマルな構図", type: "C" },
+      { text: "世界観がある・ストーリーを感じる演出", type: "D" }
+    ]
+  },
+  {
+    text: "お客様に「どんな人に使ってほしい？」と聞かれたら？",
+    options: [
+      { text: "本物の素材や丁寧なものづくりを好む方", type: "A" },
+      { text: "日常を少し華やかにしたい、感度の高い女性", type: "B" },
+      { text: "シンプルだけど質にこだわりたい方", type: "C" },
+      { text: "ストーリーや思いに共感してくれる方", type: "D" }
+    ]
+  },
+  {
+    text: "SNSで発信するとき、いちばん「うまく伝わらない」と感じるのは？",
+    options: [
+      { text: "素材や技術のこだわりが写真だと伝わらない", type: "A" },
+      { text: "かわいいのに、なぜかいいねが伸びない", type: "B" },
+      { text: "洗練されているのに、地味に見えてしまう", type: "C" },
+      { text: "コンセプトが難しそうと思われてしまう", type: "D" }
+    ]
+  },
+  {
+    text: "好きなインテリアや空間のイメージは？",
+    options: [
+      { text: "古いもの・自然素材・植物が息づく、温もりの空間", type: "A" },
+      { text: "花やキャンドル・淡いカラーで彩られたロマンティックな空間", type: "B" },
+      { text: "無駄のないすっきりした、洗練されたモダンな空間", type: "C" },
+      { text: "アートや古道具が混在する、個性的でストーリーのある空間", type: "D" }
+    ]
+  },
+  {
+    text: "値付けについて、いちばん近い悩みは？",
+    options: [
+      { text: "こだわりが多いのに、価格に自信が持てない", type: "A" },
+      { text: "かわいい系の作品は安く見られがち", type: "B" },
+      { text: "シンプルに見えるせいで、価値が伝わらない", type: "C" },
+      { text: "コンセプト重視の作品は理解されにくい", type: "D" }
+    ]
+  },
+  {
+    text: "作品を作るとき、気持ちが高まる瞬間は？",
+    options: [
+      { text: "素材を選んでいるとき・質感を確かめているとき", type: "A" },
+      { text: "色の組み合わせを考えているとき", type: "B" },
+      { text: "シンプルな中に機能美を見出したとき", type: "C" },
+      { text: "テーマやコンセプトがピタッと決まったとき", type: "D" }
+    ]
+  },
+  {
+    text: "ショップページで、いちばん力を入れたいのは？",
+    options: [
+      { text: "素材・製法など、こだわりの説明文", type: "A" },
+      { text: "世界観が伝わる写真・ビジュアル", type: "B" },
+      { text: "シンプルで見やすい商品ラインナップ", type: "C" },
+      { text: "ブランドのストーリー・プロフィール", type: "D" }
+    ]
+  }
+];
+
+const types = {
+  A: {
+    name: "素材美の職人",
+    en: "The Artisan",
+    colors: ["#C4A882", "#B5A090", "#8B7355", "#D4C5B0", "#E8E0D5"],
+    desc: "あなたの強みは「本物のこだわり」。素材の質感や丁寧なものづくりへの姿勢が、作品に静かな深みを与えています。その誠実さが、本当に良いものを求めるお客様の心をつかみます。",
+    points: [
+      "素材名・産地・製法をショップの説明文に丁寧に記載する",
+      "制作工程の写真や動画で「手間」を見せる",
+      "くすみブラウン・テラコッタ・ベージュで統一感を出す"
+    ],
+    sns: [
+      "「この素材を選んだ理由」系の投稿",
+      "制作中のクローズアップ写真",
+      "素材の産地や仕入れにまつわるストーリー投稿"
+    ]
+  },
+  B: {
+    name: "光と花のロマンティスト",
+    en: "The Romanticist",
+    colors: ["#F2D4D7", "#F7C5D0", "#EDD5C0", "#D4B8C4", "#C8D5C0"],
+    desc: "あなたの世界観は「見る人の心をやわらかく包む力」。淡いカラーと花のモチーフが作り出す、やさしくて美しい空気感が強みです。女性の「憧れ」を形にするのが得意なタイプ。",
+    points: [
+      "ブラッシュピンク・パウダーブルー・オフホワイトをメインカラーに",
+      "花・キャンドル・レースなど「女性の憧れ」小物を写真に取り入れる",
+      "「贈りたくなる・もらって嬉しい」という視点で商品説明を書く"
+    ],
+    sns: [
+      "「贈り物にしました」系のお客様投稿のシェア",
+      "季節の花と作品を合わせた写真",
+      "「〇〇な気持ちの日に身につけてほしい」という感情訴求キャプション"
+    ]
+  },
+  C: {
+    name: "洗練のミニマリスト",
+    en: "The Minimalist",
+    colors: ["#B8C4CC", "#C5CCC8", "#D0CBc0", "#A8B0B5", "#E5E8E5"],
+    desc: "あなたの強みは「引き算の美学」。余計なものを削ぎ落とした先にある、静かで上質な美しさが作品に宿っています。洗練されたライフスタイルを求める層に深く刺さる世界観です。",
+    points: [
+      "グレー・スモーキーブルー・オフホワイトで統一した写真フィード",
+      "余白を活かした商品写真・シンプルな背景",
+      "「なぜそぎ落としたか」という設計思想を言語化する"
+    ],
+    sns: [
+      "「引き算デザイン」の制作プロセス投稿",
+      "ミニマルな暮らしシーンに作品を置いたライフスタイル写真",
+      "「シンプルなのに、なぜ惹かれるのか」を解説するテキスト投稿"
+    ]
+  },
+  D: {
+    name: "物語を纏う世界観クリエイター",
+    en: "The Storyteller",
+    colors: ["#8B7B8B", "#A09070", "#7A8A7A", "#C4B090", "#B8A8B8"],
+    desc: "あなたの強みは「物語の力」。コンセプトとストーリーで世界観を構築し、ファンを作る力があります。作品の背景にある思想や物語に共鳴するお客様が、長く熱くサポートしてくれます。",
+    points: [
+      "ブランドの「なぜ作るか」「誰のために作るか」をプロフィールに明記",
+      "作品ごとにコンセプト・タイトル・物語を添える",
+      "アンティーク・映画・文学など好きなテーマとのつながりを発信する"
+    ],
+    sns: [
+      "「この作品が生まれた物語」シリーズ投稿",
+      "作品のテーマになった映画・本・場所の紹介",
+      "世界観に共感してくれたお客様のコメントをシェア"
+    ]
+  }
+};
+
+let answers = [];
+let currentQ = 0;
+let selectedOption = null;
+
+function startQuiz() {
+  answers = [];
+  currentQ = 0;
+  showScreen('question-screen');
+  renderQuestion();
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('q-count').innerHTML = `${currentQ + 1} <span>/ ${questions.length}</span>`;
+  document.getElementById('q-num').textContent = `Q ${String(currentQ + 1).padStart(2, '0')}`;
+  document.getElementById('q-text').textContent = q.text;
+  document.getElementById('progress-fill').style.width = `${((currentQ + 1) / questions.length) * 100}%`;
+
+  const list = document.getElementById('options-list');
+  list.innerHTML = '';
+  selectedOption = null;
+  document.getElementById('btn-next').classList.remove('enabled');
+
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="option-dot"></span><span class="option-text">${opt.text}</span>`;
+    btn.onclick = () => selectOption(btn, opt.type);
+    list.appendChild(btn);
+  });
+}
+
+function selectOption(btn, type) {
+  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedOption = type;
+  document.getElementById('btn-next').classList.add('enabled');
+}
+
+function nextQuestion() {
+  if (!selectedOption) return;
+  answers.push(selectedOption);
+  currentQ++;
+  if (currentQ < questions.length) {
+    renderQuestion();
+  } else {
+    showLoading();
+  }
+}
+
+function showLoading() {
+  showScreen('loading-screen');
+  setTimeout(showResult, 2000);
+}
+
+function showResult() {
+  const counts = { A: 0, B: 0, C: 0, D: 0 };
+  answers.forEach(a => counts[a]++);
+  const topType = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
+  const t = types[topType];
+
+  document.getElementById('res-name').textContent = t.name;
+  document.getElementById('res-en').textContent = t.en;
+  document.getElementById('res-desc').textContent = t.desc;
+
+  // Palette
+  const palette = document.getElementById('res-palette');
+  palette.innerHTML = '';
+  t.colors.forEach((c, i) => {
+    const chip = document.createElement('div');
+    chip.className = 'palette-chip';
+    chip.style.background = c;
+    chip.style.animationDelay = `${i * 0.1}s`;
+    chip.title = c;
+    palette.appendChild(chip);
+  });
+
+  // Points
+  const pts = document.getElementById('res-points');
+  pts.innerHTML = '';
+  t.points.forEach((p, i) => {
+    pts.innerHTML += `<div class="result-point"><div class="point-icon">${i + 1}</div><p class="point-text">${p}</p></div>`;
+  });
+
+  // SNS
+  const sns = document.getElementById('res-sns');
+  sns.innerHTML = '';
+  t.sns.forEach((s, i) => {
+    sns.innerHTML += `<div class="result-point"><div class="point-icon" style="background:linear-gradient(135deg,var(--sage),var(--gold))">✦</div><p class="point-text">${s}</p></div>`;
+  });
+
+  showScreen('result-screen');
+  window._resultType = t;
+  window._typeName = t.name;
+}
+
+function shareX() {
+  const t = window._typeName || '';
+  const text = encodeURIComponent(`ハンドメイド作家 世界観診断の結果は...\n\n「${t}」でした✨\n\n#ハンドメイド作家 #世界観診断 #ハンドメイド販売`);
+  window.open(`https://x.com/intent/tweet?text=${text}`, '_blank');
+}
+
+function copyResult() {
+  const t = window._resultType;
+  if (!t) return;
+  const text = `【ハンドメイド作家 世界観診断】\n私のタイプは「${t.name}」でした✨\n\n${t.desc}\n\n#ハンドメイド作家 #世界観診断`;
+  navigator.clipboard.writeText(text).then(() => showToast('コピーしました！'));
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+function retry() {
+  answers = [];
+  currentQ = 0;
+  showScreen('start-screen');
+}
+</script>
+</body>
+</html>
